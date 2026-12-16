@@ -550,7 +550,7 @@ class Backup extends FreePBX_Helpers implements BMO {
 				$location = $this->freepbx->Config->get('ASTLOGDIR');
 				$outLog = $location.'/restore_'.$jobid.'_out.log';
 				$errLog = $location.'/restore_'.$jobid.'_err.log';
-				$fwCommand = 'backup '.$args.' --transaction='.escapeshellarg($jobid) . $this->buildFwconsoleLogFlags($outLog, $errLog);
+				$fwCommand = 'backup '.$args.' --skiprestorehooks --transaction='.escapeshellarg($jobid) . $this->buildFwconsoleLogFlags($outLog, $errLog);
 				try {
 					$started = $this->startBackgroundFwconsole($fwCommand, $outLog, $errLog, null, $jobid);
 				} catch (\RuntimeException $e) {
